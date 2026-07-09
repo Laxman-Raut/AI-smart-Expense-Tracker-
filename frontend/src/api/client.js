@@ -25,13 +25,11 @@ const isEmulator = () => {
   );
 };
 
-const BASE_URL = isEmulator()
-  ? 'http://10.0.2.2:5000/api/'
-  : 'http://localhost:5000/api/';
+const BASE_URL = 'https://ai-smart-expense-tracker-age8.onrender.com/api/';
 
 const apiClient = axios.create({
   baseURL: BASE_URL,
-  timeout: 15000,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },
