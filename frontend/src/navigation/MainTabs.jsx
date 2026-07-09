@@ -10,6 +10,7 @@ import TransactionDetailScreen from '../screens/transactions/TransactionDetailSc
 import AnalyticsScreen from '../screens/analytics/AnalyticsScreen';
 import AIInsightsScreen from '../screens/ai/AIInsightsScreen';
 import ProfileScreen from '../screens/profile/ProfileScreen';
+import CalendarViewScreen from '../screens/calendar/CalendarViewScreen';
 import { Colors, Typography } from '../theme';
 import useAppStore from '../store/useAppStore';
 
@@ -22,6 +23,7 @@ const DashboardStackScreen = () => (
     <DashboardStack.Screen name="DashboardHome" component={DashboardScreen} />
     <DashboardStack.Screen name="TransactionDetail" component={TransactionDetailScreen} />
     <DashboardStack.Screen name="AddTransaction" component={AddTransactionScreen} />
+    <DashboardStack.Screen name="CalendarView" component={CalendarViewScreen} />
   </DashboardStack.Navigator>
 );
 
@@ -30,6 +32,7 @@ const TransactionsStackScreen = () => (
     <TransactionsStack.Screen name="TransactionsList" component={TransactionsScreen} />
     <TransactionsStack.Screen name="AddTransaction" component={AddTransactionScreen} />
     <TransactionsStack.Screen name="TransactionDetail" component={TransactionDetailScreen} />
+    <TransactionsStack.Screen name="CalendarView" component={CalendarViewScreen} />
   </TransactionsStack.Navigator>
 );
 

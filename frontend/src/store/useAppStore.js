@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const useAppStore = create((set) => ({
-  theme: 'dark', // 'dark' or 'light'
+  theme: 'light', // 'dark' or 'light'
   currency: '₹', // '₹', '$', '€', etc.
   monthlyBudget: 50000,
   notificationsEnabled: true,

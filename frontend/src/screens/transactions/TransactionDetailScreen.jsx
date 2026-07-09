@@ -141,7 +141,7 @@ const TransactionDetailScreen = ({ navigation, route }) => {
 };
 
 const DetailRow = ({ icon, label, value, isLast, isDark }) => (
-  <View style={[detailStyles.row, !isLast && [detailStyles.rowBorder, { borderBottomColor: isDark ? 'rgba(255,255,255,0.06)' : '#E2E8F0' }]}]}>
+  <View style={[detailStyles.row, !isLast && [detailStyles.rowBorder, { borderBottomColor: isDark ? 'rgba(255,255,255,0.06)' : '#E2E8F0' }]]}>
     <View style={detailStyles.labelContainer}>
       <Icon name={icon} size={18} color={isDark ? '#A0A3BD' : '#64748B'} />
       <Text style={[detailStyles.label, { color: isDark ? '#A0A3BD' : '#64748B' }]}>{label}</Text>

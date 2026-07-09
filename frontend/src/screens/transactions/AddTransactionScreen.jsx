@@ -20,6 +20,7 @@ import GradientBackground from '../../components/common/GradientBackground';
 import InputField from '../../components/Input/InputField';
 import PrimaryButton from '../../components/Button/PrimaryButton';
 import Header from '../../components/Header/Header';
+import CalendarModal from '../../components/Input/CalendarModal';
 import { useCreateTransaction, useUpdateTransaction, useTransaction } from '../../hooks/useTransactions';
 import { Colors, Typography, Spacing } from '../../theme';
 import useAppStore from '../../store/useAppStore';
@@ -92,6 +93,7 @@ const AddTransactionScreen = ({ navigation, route }) => {
   const [type, setType] = useState('expense');
   const [attachmentUploaded, setAttachmentUploaded] = useState(false);
   const [uploadingReceipt, setUploadingReceipt] = useState(false);
+  const [showDatePicker, setShowDatePicker] = useState(false);
 
   const getTodayString = () => {
     return new Date().toISOString().split('T')[0];
@@ -345,13 +347,12 @@ const AddTransactionScreen = ({ navigation, route }) => {
             <Controller
               control={control}
               name="transactionDate"
-              render={({ field: { onChange, onBlur, value } }) => (
+              render={({ field: { onChange, value } }) => (
                 <InputField
                   label="TRANSACTION DATE"
                   placeholder="YYYY-MM-DD"
                   value={value}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
+                  onPress={() => setShowDatePicker(true)}
                   leftIcon="calendar-outline"
                   error={errors.transactionDate?.message}
                 />
@@ -470,6 +471,18 @@ const AddTransactionScreen = ({ navigation, route }) => {
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
+      <Controller
+        control={control}
+        name="transactionDate"
+        render={({ field: { onChange, value } }) => (
+          <CalendarModal
+            visible={showDatePicker}
+            onClose={() => setShowDatePicker(false)}
+            selectedValue={value}
+            onSelect={(date) => onChange(date)}
+          />
+        )}
+      />
     </GradientBackground>
   );
 };

@@ -146,6 +146,12 @@ const DashboardScreen = ({ navigation }) => {
             </View>
             <View style={styles.headerRight}>
               <TouchableOpacity
+                onPress={() => navigation.navigate('CalendarView')}
+                style={[styles.headerBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }]}
+                activeOpacity={0.7}>
+                <Icon name="calendar-outline" size={20} color={Colors.primary || '#2563EB'} />
+              </TouchableOpacity>
+              <TouchableOpacity
                 onPress={() => navigation.navigate('AIInsightsTab')}
                 style={[styles.headerBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }]}
                 activeOpacity={0.7}>
@@ -226,33 +232,33 @@ const DashboardScreen = ({ navigation }) => {
             <Text style={[styles.sectionTitle, { color: isDark ? '#FFFFFF' : '#111827' }]}>Quick Actions</Text>
             <View style={styles.actionRow}>
               <TouchableOpacity
-                style={[styles.actionBtn, { backgroundColor: isDark ? (Colors.surface || '#1C1F3B') : '#FFFFFF' }]}
+                style={[styles.actionBtn, { backgroundColor: Colors.surface, borderColor: Colors.border }]}
                 onPress={() => navigation.navigate('AddTransactionTab')}
                 activeOpacity={0.7}>
-                <View style={[styles.actionIconBg, { backgroundColor: 'rgba(34, 197, 94, 0.1)' }]}>
+                <View style={[styles.actionIconBg, { backgroundColor: Colors.incomeBg || 'rgba(34, 197, 94, 0.1)' }]}>
                   <Icon name="wallet" size={22} color={Colors.income || '#22C55E'} />
                 </View>
-                <Text style={[styles.actionText, { color: isDark ? '#FFFFFF' : '#111827' }]}>Add Record</Text>
+                <Text style={[styles.actionText, { color: Colors.textPrimary }]}>Add Record</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.actionBtn, { backgroundColor: isDark ? (Colors.surface || '#1C1F3B') : '#FFFFFF' }]}
+                style={[styles.actionBtn, { backgroundColor: Colors.surface, borderColor: Colors.border }]}
                 onPress={() => navigation.navigate('AnalyticsTab')}
                 activeOpacity={0.7}>
-                <View style={[styles.actionIconBg, { backgroundColor: 'rgba(37, 99, 235, 0.1)' }]}>
+                <View style={[styles.actionIconBg, { backgroundColor: Colors.primaryLight || 'rgba(37, 99, 235, 0.1)' }]}>
                   <Icon name="bar-chart" size={22} color={Colors.primary || '#2563EB'} />
                 </View>
-                <Text style={[styles.actionText, { color: isDark ? '#FFFFFF' : '#111827' }]}>View Charts</Text>
+                <Text style={[styles.actionText, { color: Colors.textPrimary }]}>View Charts</Text>
               </TouchableOpacity>
 
               <TouchableOpacity
-                style={[styles.actionBtn, { backgroundColor: isDark ? (Colors.surface || '#1C1F3B') : '#FFFFFF' }]}
+                style={[styles.actionBtn, { backgroundColor: Colors.surface, borderColor: Colors.border }]}
                 onPress={() => navigation.navigate('AIInsightsTab')}
                 activeOpacity={0.7}>
-                <View style={[styles.actionIconBg, { backgroundColor: 'rgba(139, 92, 246, 0.1)' }]}>
-                  <Icon name="sparkles" size={22} color="#8B5CF6" />
+                <View style={[styles.actionIconBg, { backgroundColor: Colors.accentLight || 'rgba(139, 92, 246, 0.1)' }]}>
+                  <Icon name="sparkles" size={22} color={Colors.accent || '#8B5CF6'} />
                 </View>
-                <Text style={[styles.actionText, { color: isDark ? '#FFFFFF' : '#111827' }]}>AI Insights</Text>
+                <Text style={[styles.actionText, { color: Colors.textPrimary }]}>AI Insights</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -287,7 +293,7 @@ const DashboardScreen = ({ navigation }) => {
                     </View>
                   ))}
                 </View>
-                <View style={styles.chartLegend}>
+                <View style={[styles.chartLegend, { borderTopColor: Colors.border }]}>
                   <View style={styles.legendItem}>
                     <View style={[styles.legendDot, { backgroundColor: Colors.income || '#22C55E' }]} />
                     <Text style={[styles.legendText, { color: isDark ? '#A0A3BD' : '#64748B' }]}>Income</Text>
@@ -527,7 +533,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.05)',
   },
   actionIconBg: {
     width: 44,
@@ -582,7 +587,6 @@ const styles = StyleSheet.create({
     marginTop: 14,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(255,255,255,0.06)',
   },
   legendItem: {
     flexDirection: 'row',

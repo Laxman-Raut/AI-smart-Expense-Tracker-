@@ -251,12 +251,20 @@ const TransactionsScreen = ({ navigation }) => {
           {/* Header */}
           <View style={styles.header}>
             <Text style={[styles.title, { color: isDark ? '#FFFFFF' : '#111827' }]}>Transactions</Text>
-            <TouchableOpacity
-              onPress={() => setFilterSheetVisible(true)}
-              style={[styles.filterSheetBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }]}
-              activeOpacity={0.7}>
-              <Icon name="funnel-outline" size={20} color={Colors.primary || '#2563EB'} />
-            </TouchableOpacity>
+            <View style={{ flexDirection: 'row', gap: Spacing.sm || 8 }}>
+              <TouchableOpacity
+                onPress={() => navigation.navigate('CalendarView')}
+                style={[styles.filterSheetBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }]}
+                activeOpacity={0.7}>
+                <Icon name="calendar-outline" size={20} color={Colors.primary || '#2563EB'} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setFilterSheetVisible(true)}
+                style={[styles.filterSheetBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }]}
+                activeOpacity={0.7}>
+                <Icon name="funnel-outline" size={20} color={Colors.primary || '#2563EB'} />
+              </TouchableOpacity>
+            </View>
           </View>
 
           {/* Search Bar */}

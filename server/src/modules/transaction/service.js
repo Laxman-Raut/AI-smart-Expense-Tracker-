@@ -1,5 +1,4 @@
-const mongoose = require("mongoose");
-const Transaction = require("../transaction/model");
+const Transaction = require("./model");
 // Create Transaction
 const createTransaction = async (transactionData, userId) => {
   return await Transaction.create({

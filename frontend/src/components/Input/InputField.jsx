@@ -17,14 +17,19 @@ const InputField = React.forwardRef(({
   style,
   onFocus,
   onBlur,
+  onPress,
   ...rest
 }, ref) => {
   const [isFocused, setIsFocused] = useState(false);
 
+  const WrapperComponent = onPress ? TouchableOpacity : View;
+
   return (
     <View style={[styles.container, containerStyle]}>
       {label && <Text style={styles.label}>{label}</Text>}
-      <View
+      <WrapperComponent
+        onPress={onPress}
+        activeOpacity={onPress ? 0.7 : 1}
         style={[
           styles.inputWrapper,
           isFocused && styles.inputFocused,
@@ -38,22 +43,33 @@ const InputField = React.forwardRef(({
             style={styles.leftIcon}
           />
         )}
-        <TextInput
-          ref={ref}
-          placeholderTextColor={Colors.textMuted || '#6B6E8A'}
-          style={[styles.input, style]}
-          onFocus={(e) => {
-            setIsFocused(true);
-            if (onFocus) onFocus(e);
-          }}
-          onBlur={(e) => {
-            setIsFocused(false);
-            if (onBlur) onBlur(e);
-          }}
-          {...rest}
-        />
+        {onPress ? (
+          <Text
+            style={[
+              styles.input,
+              style,
+              !rest.value && { color: Colors.textMuted || '#6B6E8A' },
+            ]}>
+            {rest.value || rest.placeholder}
+          </Text>
+        ) : (
+          <TextInput
+            ref={ref}
+            placeholderTextColor={Colors.textMuted || '#6B6E8A'}
+            style={[styles.input, style]}
+            onFocus={(e) => {
+              setIsFocused(true);
+              if (onFocus) onFocus(e);
+            }}
+            onBlur={(e) => {
+              setIsFocused(false);
+              if (onBlur) onBlur(e);
+            }}
+            {...rest}
+          />
+        )}
         {rightIcon}
-      </View>
+      </WrapperComponent>
       {error && <Text style={styles.errorText}>{error}</Text>}
     </View>
   );
